@@ -1,0 +1,65 @@
+{
+  "practiceName": "Northstar Counseling",
+  "seoTitle": "Northstar Counseling | Therapy for queer adults in Michigan (sample site)",
+  "seoDescription": "Sample therapist website built by CLC Creative to show TinaCMS editing. Not a real practice.",
+  "theme": "ocean",
+  "fontPairing": "classic",
+  "footerNote": "This is a sample site for demonstration only. Northstar Counseling and Sam Rivera are fictional.",
+  "blocks": [
+    {
+      "_template": "hero",
+      "eyebrow": "Telehealth across Michigan",
+      "headline": "Therapy for queer adults who are tired of holding it all together.",
+      "text": "You've been the steady one for a long time. Here, you get to set some of it down. Weekly video sessions, evenings available.",
+      "buttonLabel": "Book a free 15-minute call",
+      "buttonLink": "mailto:hello@example.com?subject=Free%20consult",
+      "image": "/sample/headshot-placeholder.svg",
+      "imageAlt": "Placeholder image where the therapist's headshot will go"
+    },
+    {
+      "_template": "about",
+      "heading": "Hi, I'm Sam.",
+      "body": "I'm a licensed professional counselor who works with LGBTQ+ adults dealing with burnout, anxiety, and family stuff that never quite resolves.\n\nSessions with me are conversational. I'll ask a lot of questions, I'll laugh with you when something's funny, and I'll tell you what I'm noticing. You set the pace.",
+      "credentials": "Sam Rivera, MA, LPC (they/them)\nLicensed in Michigan",
+      "image": "/sample/headshot-placeholder.svg",
+      "imageAlt": "Placeholder image where the therapist's headshot will go"
+    },
+    {
+      "_template": "services",
+      "heading": "What we can work on",
+      "items": [
+        { "title": "Burnout and anxiety", "description": "For when your body is keeping score of everything you haven't had time to feel." },
+        { "title": "Family and chosen family", "description": "Boundaries, estrangement, coming out later in life, and the holidays." },
+        { "title": "Identity and transitions", "description": "Gender, sexuality, and the big life changes that come with them, at whatever pace fits you." }
+      ]
+    },
+    {
+      "_template": "fees",
+      "heading": "Fees",
+      "items": [
+        { "label": "Intake session (60 minutes)", "price": "$140" },
+        { "label": "Ongoing sessions (50 minutes)", "price": "$120" },
+        { "label": "Free consult call (15 minutes)", "price": "Free" }
+      ],
+      "note": "I'm out of network and can provide superbills. A limited number of sliding scale spots are available, so ask on our call.\n\nYou have the right to receive a Good Faith Estimate of expected charges if you're uninsured or choosing not to use insurance."
+    },
+    {
+      "_template": "faq",
+      "heading": "Questions people ask",
+      "items": [
+        { "question": "Do I have to have my camera on?", "answer": "No. Plenty of people start with the camera off. We can figure out what works for you." },
+        { "question": "What happens on the free call?", "answer": "You tell me a little about what's going on, I tell you how I work, and we decide together whether it's a fit." },
+        { "question": "Do you work with couples?", "answer": "Not right now. I'm happy to share names of couples therapists I trust." }
+      ]
+    },
+    {
+      "_template": "contact",
+      "heading": "Get in touch",
+      "text": "Email is the easiest way to reach me. I reply within two business days.",
+      "email": "hello@example.com",
+      "phone": "(555) 010-0100",
+      "hours": "Monday to Thursday, 10 AM to 7 PM",
+      "buttonLabel": "Email me"
+    }
+  ]
+}

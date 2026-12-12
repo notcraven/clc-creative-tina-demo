@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Placeholder headshot">
+  <rect width="600" height="720" fill="#D9E6EA"/>
+  <circle cx="300" cy="270" r="120" fill="#A9C3CB"/>
+  <path d="M90 720c20-150 110-240 210-240s190 90 210 240z" fill="#A9C3CB"/>
+  <text x="300" y="660" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" fill="#1B2428">Upload a headshot in Tina</text>
+</svg>

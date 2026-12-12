@@ -1,0 +1,160 @@
+---
+import page from '../../../content/sample/home.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = (p?: string) => (!p ? '' : p.startsWith('/') ? base + p : p);
+const paras = (t?: string) => (t || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+const lines = (t?: string) => (t || '').split('\n').map((x) => x.trim()).filter(Boolean);
+const themes: Record<string, Record<string, string>> = {
+  ocean: { accent: '#1E5F74', soft: '#E6F1F4', ink: '#1B2428' },
+  plum: { accent: '#6B2D5C', soft: '#F5EAF2', ink: '#2A1B26' },
+  forest: { accent: '#2F5D3A', soft: '#EAF2EC', ink: '#1C261F' },
+  terracotta: { accent: '#9C3D1F', soft: '#FBEDE6', ink: '#2B1D18' },
+};
+const fonts: Record<string, { head: string; body: string }> = {
+  classic: { head: 'Georgia, "Times New Roman", serif', body: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+  modern: { head: 'system-ui, -apple-system, "Segoe UI", sans-serif', body: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+  rounded: { head: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif', body: 'ui-rounded, "Nunito", system-ui, sans-serif' },
+};
+const t = themes[page.theme] || themes.ocean;
+const f = fonts[page.fontPairing] || fonts.classic;
+const style = `--accent:${t.accent};--soft:${t.soft};--ink:${t.ink};--head:${f.head};--body:${f.body};`;
+const blocks: any[] = page.blocks || [];
+const contact = blocks.find((b) => b._template === 'contact');
+const navItems = blocks.filter((b) => ['about', 'team', 'services', 'fees', 'faq', 'contact'].includes(b._template));
+const id = (b: any, i: number) => `${b._template}-${i}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page.seoTitle || page.practiceName}</title>
+<meta name="description" content={page.seoDescription || ''}>
+<style is:global>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6;font-size:1.0625rem}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6em;color:var(--ink)}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:1.25rem}
+  .skip{position:absolute;left:1rem;top:-80px;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px}
+  .skip:focus{top:1rem}
+  .wrap{width:min(100% - 2.5rem,1080px);margin-inline:auto}
+  header.site{border-bottom:1px solid #e5e5e5}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;flex-wrap:wrap}
+  .brand{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;padding:0}
+  nav a{color:var(--ink);text-decoration:none} nav a:hover{text-decoration:underline}
+  section{padding:clamp(3rem,7vw,5.5rem) 0}
+  section:nth-of-type(even){background:var(--soft)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.9rem 1.5rem;border-radius:999px;font-weight:600}
+  .btn:hover{filter:brightness(1.12)}
+  .hero .wrap,.about .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+  .lead{font-size:1.2rem;max-width:36rem}
+  .photo{border-radius:24px;aspect-ratio:5/6;object-fit:cover;width:100%}
+  .creds{font-weight:600;margin-top:1rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:1.5rem}
+  .card{background:#fff;border:1px solid #e3e3e3;border-radius:16px;padding:1.5rem}
+  .team-photo{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%;margin-bottom:1rem}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:.8rem;padding:.2rem .6rem;border-radius:999px;margin-top:.5rem}
+  table{border-collapse:collapse;width:100%;max-width:640px;margin:1rem 0 1.5rem}
+  th,td{text-align:left;padding:.85rem .25rem;border-bottom:1px solid #d9d9d9}
+  td:last-child{text-align:right;font-weight:700}
+  details{border-bottom:1px solid #d9d9d9;max-width:760px} summary{cursor:pointer;padding:1rem 0;font-weight:600}
+  details p{margin:0 0 1rem}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin:1.25rem 0 1.75rem} dt{font-weight:700}
+  footer{background:var(--ink);color:#fff;padding:2.5rem 0;font-size:.95rem} footer a{color:#fff}
+  @media (max-width:760px){.hero .wrap,.about .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body style={style}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#main">{page.practiceName}</a>
+  <nav aria-label="Main"><ul>
+    {navItems.map((b) => <li><a href={`#${id(b, blocks.indexOf(b))}`}>{b.heading}</a></li>)}
+  </ul></nav>
+</div></header>
+<main id="main">
+{blocks.map((b, i) => {
+  if (b._template === 'hero') return (
+    <section class="hero" id={id(b, i)}><div class="wrap">
+      <div>
+        {b.eyebrow && <p class="eyebrow">{b.eyebrow}</p>}
+        {i === 0 ? <h1>{b.headline}</h1> : <h2>{b.headline}</h2>}
+        {b.text && <p class="lead">{b.text}</p>}
+        {b.buttonLabel && <p><a class="btn" href={b.buttonLink || '#'}>{b.buttonLabel}</a></p>}
+      </div>
+      {b.image && <img class="photo" src={src(b.image)} alt={b.imageAlt || ''} />}
+    </div></section>
+  );
+  if (b._template === 'about') return (
+    <section class="about" id={id(b, i)}><div class="wrap">
+      <div>
+        {i === 0 ? <h1>{b.heading}</h1> : <h2>{b.heading}</h2>}
+        {paras(b.body).map((p) => <p>{p}</p>)}
+        {b.credentials && <p class="creds">{lines(b.credentials).map((l, n) => <>{n > 0 && <br />}{l}</>)}</p>}
+      </div>
+      {b.image && <img class="photo" src={src(b.image)} alt={b.imageAlt || ''} />}
+    </div></section>
+  );
+  if (b._template === 'team') return (
+    <section id={id(b, i)}><div class="wrap">
+      <h2>{b.heading}</h2>
+      <div class="cards">{(b.members || []).map((m: any) => (
+        <article class="card">
+          {m.photo && <img class="team-photo" src={src(m.photo)} alt={m.photoAlt || ''} />}
+          <h3>{m.name}</h3>
+          {m.credentials && <p style="margin:0 0 .5rem;font-weight:600">{m.credentials}</p>}
+          {m.bio && <p>{m.bio}</p>}
+          {m.accepting && <span class="badge">Accepting new clients</span>}
+        </article>
+      ))}</div>
+    </div></section>
+  );
+  if (b._template === 'services') return (
+    <section id={id(b, i)}><div class="wrap">
+      <h2>{b.heading}</h2>
+      <div class="cards">{(b.items || []).map((x: any) => <article class="card"><h3>{x.title}</h3><p>{x.description}</p></article>)}</div>
+    </div></section>
+  );
+  if (b._template === 'fees') return (
+    <section id={id(b, i)}><div class="wrap">
+      <h2>{b.heading}</h2>
+      <table><caption class="sr" style="position:absolute;left:-9999px">{b.heading}</caption><tbody>
+        {(b.items || []).map((x: any) => <tr><th scope="row">{x.label}</th><td>{x.price}</td></tr>)}
+      </tbody></table>
+      {paras(b.note).map((p) => <p style="max-width:42rem">{p}</p>)}
+    </div></section>
+  );
+  if (b._template === 'faq') return (
+    <section id={id(b, i)}><div class="wrap">
+      <h2>{b.heading}</h2>
+      {(b.items || []).map((x: any) => <details><summary>{x.question}</summary><p>{x.answer}</p></details>)}
+    </div></section>
+  );
+  if (b._template === 'contact') return (
+    <section id={id(b, i)}><div class="wrap">
+      <h2>{b.heading}</h2>
+      {b.text && <p class="lead">{b.text}</p>}
+      <dl>
+        {b.email && <><dt>Email</dt><dd style="margin:0"><a href={`mailto:${b.email}`}>{b.email}</a></dd></>}
+        {b.phone && <><dt>Phone</dt><dd style="margin:0"><a href={`tel:${b.phone.replace(/[^0-9+]/g, '')}`}>{b.phone}</a></dd></>}
+        {b.hours && <><dt>Hours</dt><dd style="margin:0">{b.hours}</dd></>}
+      </dl>
+      {b.buttonLabel && b.email && <a class="btn" href={`mailto:${b.email}`}>{b.buttonLabel}</a>}
+    </div></section>
+  );
+  return null;
+})}
+</main>
+<footer><div class="wrap">
+  <p style="margin:0 0 .5rem;font-weight:700">{page.practiceName}</p>
+  {contact?.email && <p style="margin:0 0 .5rem"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+  {page.footerNote && <p style="margin:0;opacity:.85">{page.footerNote}</p>}
+</div></footer>
+</body>
+</html>
