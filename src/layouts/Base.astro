@@ -1,0 +1,30 @@
+---
+import { site } from '../lib';
+interface Props { title: string; description: string; url: string; pre: string; ogType?: string; ld?: object; }
+const { title, description, url, pre, ogType = 'website', ld } = Astro.props;
+const fill = (s: string) => s.split('PRE').join(pre);
+const header = fill(site.chrome.header)
+  .replace('{BANNER}', site.banner.text)
+  .replace('<div class="announce" id="announce">', site.banner.show === false ? '<div class="announce" id="announce" hidden>' : '<div class="announce" id="announce">');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<Fragment set:html={fill(site.chrome.head.split('\n')[0])} />
+<meta name="robots" content="noindex">
+<Fragment set:html={fill(site.chrome.head.split('\n').slice(1).join('\n'))} />
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={url}>
+<link rel="canonical" href={url}>
+{ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</head>
+<body>
+<Fragment set:html={header} />
+<main id="main"><slot /></main>
+<Fragment set:html={fill(site.chrome.footer)} />
+</body>
+</html>

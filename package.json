@@ -1,0 +1,17 @@
+{
+  "name": "clc-creative-tina-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tinacms dev -c \"astro dev\"",
+    "build": "node scripts/build.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "tinacms": "^3.15.2"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "^4.0.5"
+  }
+}

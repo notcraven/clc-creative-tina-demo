@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { BASE_URL, fmtDate } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id) } }));
+}
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const url = `${BASE_URL}blog/${post.id}/`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description,
+  datePublished: post.data.date.toISOString().slice(0, 10), author: { '@type': 'Person', name: 'Cort Craven' }, url,
+};
+---
+<Base title={post.data.seoTitle || `${post.data.title} | CLC Creative`} description={post.data.description} url={url} pre="../../" ogType="article" ld={ld}>
+<article class="section bg-cream post" aria-labelledby="post-title">
+  <div class="wrap post-wrap">
+    <p class="post-crumb"><a href="../">&larr; All posts</a></p>
+    <h1 id="post-title">{post.data.title}</h1>
+    <p class="post-meta">By <a href="../../about/">Cort Craven</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time></p>
+    <Content />
+    {post.data.sources && post.data.sources.length > 0 && (
+      <>
+        <h2>Sources</h2>
+        <ul class="sources">{post.data.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+      </>
+    )}
+    <div class="panel bg-magenta" style="margin-top:3.5rem"><h2 style="margin-top:0;font-size:clamp(1.5rem,2.8vw,2.1rem)">Want a site that says who you’re for?</h2><p>Every build starts with a free 20-minute call. <a href="../../packages/" style="color:var(--yellow)">See the packages</a> or <a href="../../contact/" style="color:var(--yellow)">get in touch</a>.</p></div>
+    {others.length > 0 && (
+      <nav class="more-posts" aria-labelledby="more-title"><h2 id="more-title">More from the blog</h2>
+        <ul>{others.map((o) => <li><a href={`../${o.id}/`}>{o.data.title}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</article>
+</Base>
