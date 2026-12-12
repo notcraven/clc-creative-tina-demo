@@ -5,7 +5,7 @@ const branch = process.env.GITHUB_BRANCH || process.env.HEAD || 'main';
 
 export default defineConfig({
   branch,
-  clientId: process.env.TINA_CLIENT_ID || null,
+  clientId: process.env.TINA_CLIENT_ID || '9f5671be-902d-46d7-9f3b-10fbc21d4409',
   token: process.env.TINA_TOKEN || null,
 
   build: {
